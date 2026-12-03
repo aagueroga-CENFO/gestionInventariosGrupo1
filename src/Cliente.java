@@ -13,11 +13,12 @@ public class Cliente {
     private final int prioridad;
     private final int numeroLlegada;
     private final ListaProductos carrito;
+    private final String ubicacion; // Lugar de entrega del pedido (vértice del grafo de la tienda)
 
     // Métodos
 
     // Constructor
-    public Cliente(String nombre, int prioridad) {
+    public Cliente(String nombre, int prioridad, String ubicacion) {
         // Validación del nombre
         if (nombre == null || nombre.trim().isEmpty()) {
             throw new IllegalArgumentException("El nombre del cliente no puede estar vacio.");
@@ -26,10 +27,15 @@ public class Cliente {
         if (!esPrioridadValida(prioridad)) {
             throw new IllegalArgumentException("La prioridad debe ser 1 (basico), 2 (afiliado) o 3 (premium).");
         }
+        // Validación de la ubicación de entrega
+        if (ubicacion == null || ubicacion.trim().isEmpty()) {
+            throw new IllegalArgumentException("La ubicacion del cliente no puede estar vacia.");
+        }
         contadorLlegada++;
         this.nombre = nombre.trim();
         this.prioridad = prioridad;
         this.numeroLlegada = contadorLlegada;
+        this.ubicacion = ubicacion.trim();
         // Cada cliente inicia con su carrito vacío
         this.carrito = new ListaProductos();
     }
@@ -56,6 +62,10 @@ public class Cliente {
         return carrito;
     }
 
+    public String getUbicacion() {
+        return ubicacion;
+    }
+
     // Devuelve el tipo de cliente según su prioridad
     public String getTipoCliente() {
         return switch (prioridad) {
@@ -74,6 +84,7 @@ public class Cliente {
     @Override
     public String toString() {
         return "Cliente #" + numeroLlegada + ": " + nombre
-                + " | Prioridad: " + prioridad + " (" + getTipoCliente() + ")";
+                + " | Prioridad: " + prioridad + " (" + getTipoCliente() + ")"
+                + " | Ubicacion: " + ubicacion;
     }
 }
