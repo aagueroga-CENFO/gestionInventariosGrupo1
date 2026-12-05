@@ -3,7 +3,7 @@ public class PruebaDijkstra {
     public static void main(String[] args) {
         Dijkstra dijkstra = new Dijkstra();
 
-        // 1. Prueba con el mapa inicial del proyecto
+        // Prueba con el mapa inicial del proyecto
         Grafo mapa = MapaInicial.crearMapa();
         mapa.mostrarGrafo();
 
@@ -16,12 +16,12 @@ public class PruebaDijkstra {
         imprimirResultado("Origen igual a destino (Tienda -> Tienda)",
                 dijkstra.calcularRuta(mapa, "Tienda", "Tienda"));
 
-        // 2. Prueba con ubicación desconectada (sin aristas)
+        // Prueba con ubicación desconectada (sin aristas)
         mapa.agregarVertice("Limon");
         imprimirResultado("Destino sin conexiones (Tienda -> Limon)",
                 dijkstra.calcularRuta(mapa, "Tienda", "Limon"));
 
-        // 3. Prueba con ubicaciones inexistentes o nulas
+        // Prueba con ubicaciones inexistentes o nulas
         imprimirResultado("Destino inexistente (Tienda -> Guanacaste)",
                 dijkstra.calcularRuta(mapa, "Tienda", "Guanacaste"));
 

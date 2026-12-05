@@ -31,7 +31,7 @@ public class Dijkstra {
         String nombreOrigen = verticeOrigen.getNombre();
         String nombreDestino = verticeDestino.getNombre();
 
-        // Si el origen y el destino son la misma ubicación, la distancia es 0
+        // Si el origen y el destino son la misma ubicación distanvia 0
         if (nombreOrigen.equalsIgnoreCase(nombreDestino)) {
             List<String> caminoDirecto = new ArrayList<>();
             caminoDirecto.add(nombreOrigen);
@@ -52,7 +52,7 @@ public class Dijkstra {
         while (visitados.size() < todosLosVertices.size()) {
             String actual = obtenerSiguienteNoVisitadoMenorDistancia(distancias, visitados);
 
-            // Si no queda ningún vértice alcanzable con distancia finita, detenemos
+            // Si no queda ningún vértice alcanzable con distancia finita se detiene.
             if (actual == null || Double.isInfinite(distancias.get(actual))) {
                 break;
             }
@@ -102,7 +102,7 @@ public class Dijkstra {
         return new ResultadoRuta(camino, distanciaFinal);
     }
 
-    // Busca el vértice no visitado con menor distancia acumulada
+    // Busca el vértice no visitado con menor distancia acomulada
     private String obtenerSiguienteNoVisitadoMenorDistancia(Map<String, Double> distancias, Set<String> visitados) {
         String mejorVertice = null;
         double menorDistancia = Double.POSITIVE_INFINITY;
