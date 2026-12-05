@@ -7,7 +7,7 @@ public class PruebaColaClientes {
         probarAtencionConRutas();
     }
 
-    // Prueba 1: orden de atención de la cola de prioridad
+    // Orden de atención de la cola de prioridad
     private static void probarCola() {
         System.out.println("===== PRUEBA 1: COLA DE PRIORIDAD =====");
         ColaClientes cola = new ColaClientes();
@@ -42,7 +42,7 @@ public class PruebaColaClientes {
         System.out.println();
     }
 
-    // Prueba 2: validaciones del constructor de Cliente
+    // Validaciones del constructor de Cliente
     private static void probarValidaciones() {
         System.out.println("===== PRUEBA 2: VALIDACIONES DE CLIENTE =====");
         probarCreacion("", 1, "San Pedro");
@@ -59,13 +59,13 @@ public class PruebaColaClientes {
         System.out.println();
     }
 
-    // Prueba 3: registro de clientes en la tienda y atención con cálculo de ruta
+    // Registro de clientes en la tienda y atención con cálculo de ruta
     private static void probarAtencionConRutas() {
         System.out.println("===== PRUEBA 3: ATENCION CON RUTAS DE ENTREGA =====");
         Tienda tienda = new Tienda();
         tienda.registrarProducto(new Producto("Leche", 950.0, "Lacteos", "2026-12-30", 20));
 
-        // Mapa pequeño de prueba: Tienda - Zapote - Curridabat, y un atajo más largo Tienda - Curridabat
+        // Mapa pequeño de prueba: Tienda Zapote Curridabat, y un atajo mas largo Tienda Curridabat
         Grafo grafo = tienda.getGrafo();
         grafo.agregarVertice("Zapote");
         grafo.agregarVertice("Curridabat");
@@ -73,7 +73,7 @@ public class PruebaColaClientes {
         grafo.agregarArista("Zapote", "Curridabat", 3.0);
         grafo.agregarArista(tienda.getUbicacion(), "Curridabat", 7.0);
 
-        // Cliente premium en una ubicación nueva y sin conexiones: se agrega solo al grafo
+        // Cliente premium en una ubicación nueva y sin conexiones se agrega solo al grafo
         Cliente sinRuta = new Cliente("Sofia", 3, "Isla Sin Puente");
         tienda.agregarProductoAlCarrito(sinRuta, "Leche", 1);
         tienda.registrarCliente(sinRuta);
@@ -84,7 +84,7 @@ public class PruebaColaClientes {
         tienda.agregarProductoAlCarrito(conRuta, "Leche", 2);
         tienda.registrarCliente(conRuta);
 
-        // Sofía tiene mayor prioridad, pero no hay ruta: no debe salir de la cola
+        // Sofía tiene mayor prioridad pero no hay ruta no debe salir de la cola
         System.out.println("\nIntento de atencion sin ruta disponible:");
         tienda.atenderSiguienteCliente();
         System.out.println("Clientes en espera despues del intento: " + tienda.getColaClientes().getTamanio()
@@ -95,7 +95,7 @@ public class PruebaColaClientes {
         System.out.println("\nSe agrego la arista Zapote - Isla Sin Puente (4.0 km). Nuevo intento:");
         tienda.atenderSiguienteCliente();
 
-        // Luis: la ruta corta pasa por Zapote (2.5 + 3.0 = 5.5 km) en lugar del atajo directo de 7.0 km
+        // Luis la ruta corta pasa por Zapote  en lugar del atajo directo de 7km
         tienda.atenderSiguienteCliente();
         System.out.println("Clientes en espera al final: " + tienda.getColaClientes().getTamanio());
     }
