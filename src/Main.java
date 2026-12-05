@@ -154,7 +154,7 @@ public class Main {
         Cliente cliente;
 
         try {
-            cliente = new Cliente(nombre, prioridad);
+            cliente = new Cliente(nombre, prioridad, "San Jose");
         } catch (IllegalArgumentException e) {
             System.out.println("[Error]: " + e.getMessage() + "\n");
             return;
